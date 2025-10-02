@@ -1,0 +1,91 @@
+---
+title: "R Notebook"
+output:
+  pdf_document: default
+  html_notebook: default
+---
+
+Es la estrutura de red que AMAZON ocupa para hacer recomendaciones en base a tus compras actuales
+```{r}
+M = as.matrix(
+  read.csv("https://raw.githubusercontent.com/PABalland/ON/master/amz.csv" , 
+           sep = ",", 
+           header = T, 
+           row.names = 1))
+M
+dim(M)
+
+```
+Ver sólo el vector de clientes que compran el producto "corbata" (producto de la columna 1)
+```{r}
+M [1:6,1]
+```
+
+Ver sólo un fragmento de la base original, en relación a los dos productos que me interesan
+```{r}
+M [1:6,1:2]
+```
+
+Puede ser útil para explorar clientes y productos
+```{r}
+rowSums(M)
+```
+
+Computar grado de centralidad
+
+```{r}
+t(M)
+```
+
+función útil para enfocarnos en productos y no sólo en clientes
+Suma de matrices
+```{r}
+M + M
+```
+
+Crear nuevo un objeto llamado x
+```{r}
+x = M+M
+```
+
+multiplicación de matrices checar tamaños
+```{r}
+M^2
+M*M
+M%*% t(M)
+```
+
+
+Checar tamaño de la matriz -dim-
+```{r}
+t(M)%*% M
+```
+
+El algoritmo de recomendación de AMAZON, hace básicamente lo anterior.
+para tener el número de veces que 2 productos han sido comprados por el mismo cliente
+identificar productos que van frecuentemente juntos (co ocurrencias par)
+
+```{r}
+P = t(M)%*% M
+
+```
+
+similaridad de productos (de gustos) matriz de co ocurrencia de productos
+```{r}
+diag(P) = 0
+```
+
+
+no es una matriz identidad (como en la correlación) 
+```{r}
+C= M%*% t(M)
+```
+
+similaridad de clientes - matriz de co ocurrencia de clienes
+```{r}
+diag (C) = 0
+```
+
+
+no es una matriz identidad (como en la correlación) 
+
